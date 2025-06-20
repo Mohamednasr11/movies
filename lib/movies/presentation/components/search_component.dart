@@ -1,60 +1,50 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../controllers/movies_bloc.dart';
-import '../screens/search_results_screen.dart';
+import 'package:movies/movies/presentation/components/show_search_overlay.dart';
 
 class SearchComponent extends StatelessWidget {
   const SearchComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final TextEditingController controller = TextEditingController();
-
+    Color mainBlue = const Color(0xFF2596BE);
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: SafeArea(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SvgPicture.asset(
                   'assets/images/TMDB_logo.svg',
-                  height: 22,
-                  width: 20,
+                  height: 30,
+                  width: 50,
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: TextField(
-                    controller: controller,
-                    decoration: InputDecoration(
-                      hintText: 'Search for a movie...',
-                      prefixIcon: const Icon(Icons.search),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: 0,
-                        horizontal: 12,
-                      ),
-                    ),
-                    onSubmitted: (query) {
-                      if (query.isNotEmpty) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => BlocProvider.value(
-                              value: BlocProvider.of<MoviesBloc>(context),
-                              child: SearchMoviesResult(query: query),
-                            ),
-                          ),
-                        );
-                      }
-                    },
+                const SizedBox(width: 10,),
+                IconButton(
+                  onPressed: (){},
+                  icon: SvgPicture.asset(
+                    'assets/icons/bell.svg',colorFilter: ColorFilter.mode(
+                      mainBlue.withOpacity(0.8), BlendMode.srcIn),
+                    height: 25,
+                    width: 40,
                   ),
                 ),
+                IconButton(
+                  onPressed: () {
+                    showSearchOverlay(context);
+                  },
+                  icon: Padding(
+                    padding: const EdgeInsets.all(4.0),
+                    child: SvgPicture.asset(
+                      'assets/icons/search.svg',
+                      colorFilter: ColorFilter.mode(
+                          mainBlue.withOpacity(0.8), BlendMode.srcIn),
+                    ),
+                  ),
+                )
               ],
             ),
           ],

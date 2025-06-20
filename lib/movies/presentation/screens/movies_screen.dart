@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movies/core/Utils/app_strings.dart';
-import 'package:movies/core/Utils/dummy.dart';
 import 'package:movies/core/services/services_locator.dart';
 import 'package:movies/movies/presentation/components/trending_movies_component.dart';
 import 'package:movies/movies/presentation/controllers/movies_events.dart';
@@ -14,7 +13,9 @@ import '../components/top_rated_component.dart';
 import '../controllers/movies_bloc.dart';
 
 class MoviesScreen extends StatelessWidget {
+
   const MoviesScreen({Key? key}) : super(key: key);
+
 
   @override
   Widget build(BuildContext context) {
@@ -88,8 +89,10 @@ class MoviesScreen extends StatelessWidget {
 
   Widget _buildSectionTitleWithAction(
     BuildContext context,
-    String title, {
+    String title,
+  {
     required VoidCallback onTap,
+    Color mainBlue = const Color(0xFF2596BE),
   }) {
     return Container(
       margin: const EdgeInsets.fromLTRB(16.0, 24.0, 16.0, 12.0),
@@ -112,7 +115,7 @@ class MoviesScreen extends StatelessWidget {
                 Text(
                   AppStrings.seeMore,
                   style: GoogleFonts.poppins(
-                    color: Colors.blue,
+                    color: mainBlue,
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     letterSpacing: 0.3,
