@@ -10,6 +10,8 @@ class AppStrings {
   static const String genres = 'Genres';
   // Popular
   static const String popular = 'Popular';
+  // Trending
+  static const String trending = 'Trending';
   // Top Rated
   static const String topRated = 'Top Rated';
   // see more

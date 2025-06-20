@@ -3,9 +3,11 @@ import 'package:movies/core/error/exceptions.dart';
 import 'package:movies/core/error/failure.dart';
 import 'package:movies/movies/domain/entities/movie_now_playing.dart';
 import 'package:movies/movies/domain/entities/movies_details.dart';
+import 'package:movies/movies/domain/entities/serach.dart';
 import 'package:movies/movies/domain/repository/base_movies_repositiries.dart';
 import 'package:movies/movies/domain/useCases/get_movies_details_use_case.dart';
 import '../../domain/entities/recommendations.dart';
+import '../../domain/entities/trending_movies.dart';
 import '../../domain/useCases/get_recommendations_movies.dart';
 import '../datasource/movies_remote_data_source.dart';
 
@@ -72,9 +74,8 @@ class MoviesRepository extends BaseMoviesRepository {
       RecommendationParameters parameters) async {
     try {
       final result =
-      await baseRemoteDataSource.getRecommendationsMovies(parameters);
-      final recommendations =
-      result.map((model) => model.toEntity()).toList();
+          await baseRemoteDataSource.getRecommendationsMovies(parameters);
+      final recommendations = result.map((model) => model.toEntity()).toList();
       return Right(recommendations);
     } on ServerException catch (failure) {
       return Left(ServerFailure(failure.errorMessageModel.statusMessage));
@@ -82,4 +83,31 @@ class MoviesRepository extends BaseMoviesRepository {
       return const Left(ServerFailure('Unexpected error occurred'));
     }
   }
+
+  @override
+  Future<Either<Failure, List<TrendingMovies>>> getTrendingMovies() async {
+    try {
+      final result = await baseRemoteDataSource.getTrendingMovies();
+      final trendingMovies = result.map((model) => model.toEntity()).toList();
+      return Right(trendingMovies);
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(failure.errorMessageModel.statusMessage));
+    } catch (e) {
+      return const Left(ServerFailure('Unexpected error occurred'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<SearchMovies>>> getSearchMovies(title) async {
+    try {
+      final result = await baseRemoteDataSource.getSearchMovies(title);
+      final searchMovies = result.map((model) => model.toEntity()).toList();
+      return Right(searchMovies);
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(failure.errorMessageModel.statusMessage));
+    } catch (e) {
+      return const Left(ServerFailure('Unexpected error occurred'));
+    }
+  }
+
 }
