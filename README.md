@@ -1,4 +1,3 @@
-[again - Copy.pdf](https://github.com/user-attachments/files/20841188/again.-.Copy.pdf 
 # 🎬 Movie App
 
 A beautifully structured **Flutter Movie App** built using **Clean Architecture**, leveraging **TMDb API** to show trending movies, their details, and recommendations.
